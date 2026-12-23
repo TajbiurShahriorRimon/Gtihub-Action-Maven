@@ -30,6 +30,9 @@ jobs:
 
   security-checks:
     runs-on: ubuntu-latest
+    # The following line tells that the first job named "compile" has to run successfully in order to execute the next job "security-checks"
+    needs: compile
+    
     steps:
     - uses: actions/checkout@v4
     - name: Trivy Installation
